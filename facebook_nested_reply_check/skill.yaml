@@ -1,0 +1,22 @@
+name: facebook_nested_reply_check
+title: Verify a nested Facebook reply
+description: Post a Facebook reply as a nested reply under its parent comment and verify the returned link before you report it done.
+category: Communication
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:c92f91a6-afb3-413c-8b97-2d8c3dfcb69e
+  - message:assistant-msg-545030ed-4bce-4287-87e0-02331b8a031b
+  - /opt/hatch/connectors/facebook_cli/references/writing-comments.md
+  - /opt/hatch/connectors/facebook_cli/CONNECTOR.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Zero top-level comments posted in place of nested replies in the next 30 days across at least one Facebook reply task where the returned link was checked for reply_comment_id before reporting done. If no relevant task occurs, the result is inconclusive rather than a pass.
+    window_days: 30
+  needs_review: false
+  rationale: On 2026-12-04 the user corrected the agent at message:c92f91a6-afb3-413c-8b97-2d8c3dfcb69e that replies had been posted as comments on the post instead of nested replies. The agent admitted at message:assistant-msg-545030ed-4bce-4287-87e0-02331b8a031b that three replies went out as top-level comments for S M Abdul Aziz, Arman Bin Mojib and Ummul Mumineen Madrasa. The writing comments guide at /opt/hatch/connectors/facebook_cli/references/writing-comments.md documents --parent-comment-id for a reply, but it does not require checking the returned comment_url for reply_comment_id before reporting a reply as done. Skill search found social_publishing and social_publishing_published_additions, which cover post approval and published additions but not nested reply placement verification. This new managed skill adds the missing placement check as a reusable method and stores no personal data.
+  review_after: 2027-01-03T07:26:20.775195+00:00
+  reviewed_at: 2026-12-04T07:26:20.775195+00:00
+  run_id: sirun_f0f697c96a8d48bcb1172e1124ae0e88
