@@ -1,0 +1,26 @@
+name: social_publishing_published_additions
+title: Additions to already published social posts
+description: Stop an addition to a published post or comment from going out as a separate post or reply, edit a published post where the connector supports it, and fold it into the draft instead when it is still unpublished.
+category: Communication
+include_in_prompt: false
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - /opt/muse/skills/social-publishing/SKILL.md
+  - /home/hatch/workspace/custom-skills/social_publishing_published_additions/SKILL.md
+  - /opt/hatch/connectors/facebook_cli/CONNECTOR.md
+  - /opt/hatch/connectors/facebook_cli/references/editing-posts.md
+  - skill_inventory:social_publishing.amendments.social_publishing_published_additions
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Zero repeats in the next 30 days in which an addition to an already published Facebook comment or reply is sent as a separate reply, and zero repeats in which an addition to an editable published post is sent as a separate post instead of editing that post, with at least one relevant addition request observed. If no relevant request occurs, the result is inconclusive rather than a pass.
+    window_days: 30
+  needs_review: false
+  rationale: The inventory marks social_publishing_published_additions as an amendment to social_publishing with needs_review true, with reviewed_revision aba5a77b7169377d4efcbb9c3c55cd76b0c0b2f7ccad0723e9b24b881d645bd6 and current_revision 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7. I read the current base at /opt/muse/skills/social-publishing/SKILL.md and the amendment at /home/hatch/workspace/custom-skills/social_publishing_published_additions/SKILL.md. The base still requires fresh approval for a changed caption and read-back after publication, but it still does not distinguish a published item from an unpublished draft or forbid treating ambiguous follow-up wording as an instruction to publish a second item. The Facebook connector at /opt/hatch/connectors/facebook_cli/CONNECTOR.md lists text edits to the user's existing profile and Group posts and to published posts on Pages they manage as supported, and says edits of comments are not available. The editing guide at /opt/hatch/connectors/facebook_cli/references/editing-posts.md documents post edit for profile and Group posts. This renewal narrows the amendment so published profile, Group and Page posts are edited in place with fresh approval, while published comment and reply additions are not sent as separate replies and are handled manually. The amendment remains distinct and non-conflicting, so this proposal renews only amends.reviewed_revision to the current base revision and preserves all other descriptor fields and learning history, with markdown updated only for the published post edit exception.
+  review_after: 2027-01-03T07:26:20.775195+00:00
+  reviewed_at: 2026-12-04T07:26:20.775195+00:00
+  run_id: sirun_f0f697c96a8d48bcb1172e1124ae0e88
